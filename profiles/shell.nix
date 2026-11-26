@@ -79,6 +79,10 @@ in
 
       fish_config theme choose poimandres
 
+      function __set_bar_cursor --on-event fish_prompt
+        printf '\e[5 q'
+      end
+
       # https://github.com/NixOS/nix/issues/3862#issuecomment-707320241
       function in_nix_shell
         test $SHLVL -gt 1; and string match -q -- '/nix/store/*' $PATH[1]
