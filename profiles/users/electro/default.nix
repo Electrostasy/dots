@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   sops.secrets = {
@@ -24,7 +24,7 @@
     isNormalUser = true;
     uid = 1000;
     hashedPasswordFile = config.sops.secrets.electroPassword.path;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" ] ++ lib.optional config.networking.networkmanager.enable "networkmanager";
 
     openssh.authorizedKeys.keyFiles = [
       ../../../hosts/mercury/id_ed25519.pub
