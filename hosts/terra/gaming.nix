@@ -7,17 +7,29 @@
   ];
 
   boot = {
-    kernelParams = [ "vm.swappiness=10" ];
     kernelModules = [ "ntsync" ];
+
+    extraModprobeConfig = ''
+      options cfg80211 ieee80211_regdom=LT
+    '';
   };
 
   services.lact.enable = true;
 
-  hardware.amdgpu.overdrive = {
-    enable = true;
+  hardware = {
+    enableRedistributableFirmware = true;
+    wirelessRegulatoryDatabase = true;
 
-    ppfeaturemask = "0xFFF7FFFF"; # enables overclocking.
+    amdgpu.overdrive = {
+      enable = true;
+
+      ppfeaturemask = "0xFFF7FFFF"; # enables overclocking.
+    };
   };
+
+  # Steam Frame cannot connect to the Wireless Adapter when using the iwd
+  # backend, Steam expects the wpa_supplicant backend.
+  networking.networkmanager.wifi.backend = "wpa_supplicant";
 
   preservation.preserveAt = {
     "/persist/cache".users.electro.directories = [
@@ -36,19 +48,13 @@
     ];
   };
 
-  environment = {
-    # Keep configs, state, etc. all in the same place.
-    sessionVariables.DOLPHIN_EMU_USERPATH = "\${XDG_DATA_HOME:-$HOME/.local/share}/dolphin-emu";
-
-    systemPackages = with pkgs; [
-      dolphin-emu
-      dualsensectl
-      mangohud
-      mumble
-      pcsx2
-      umu-launcher
-    ];
-  };
+  environment.systemPackages = with pkgs; [
+    dualsensectl
+    mangohud
+    mumble
+    pcsx2
+    umu-launcher
+  ];
 
   # TODO: Convert to dedicated MangoHud NixOS module.
   # TODO: Refactor to `systemd.user.tmpfiles.settings` when
@@ -90,13 +96,14 @@
       enable = true;
 
       package = pkgs.steam.override {
+        extraArgs = "-pipewire-dmabuf";
+
         extraEnv = {
-          PROTON_ENABLE_HDR = 1;
           PROTON_ENABLE_WAYLAND = 1;
-          PROTON_USE_NTSYNC = 1;
-          WAYLANDDRV_PRIMARY_MONITOR = "DP-1";
         };
       };
+
+      remotePlay.openFirewall = true;
 
       protontricks.enable = true;
     };
