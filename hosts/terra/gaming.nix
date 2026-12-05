@@ -27,9 +27,15 @@
     };
   };
 
-  # Steam Frame cannot connect to the Wireless Adapter when using the iwd
-  # backend, Steam expects the wpa_supplicant backend.
-  networking.networkmanager.wifi.backend = "wpa_supplicant";
+  networking.networkmanager.wifi = {
+    # Steam Frame cannot connect to the Wireless Adapter when using the iwd
+    # backend for some reason.
+    backend = "wpa_supplicant";
+
+    # Wi-Fi power saving messes with the Steam Frame's connection via the
+    # Wireless Adapter.
+    powersave = false;
+  };
 
   preservation.preserveAt = {
     "/persist/cache".users.electro.directories = [
