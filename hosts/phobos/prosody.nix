@@ -72,6 +72,7 @@
     httpFileShare = {
       domain = "files.0x6776.lt";
       http_external_url = "https://files.0x6776.lt/xmpp/";
+      http_file_share_size_limit = 20 * 1024 * 1024; # 20 MiB.
     };
   };
 
