@@ -138,41 +138,28 @@
 
       directories = [
         "/etc/nixos"
-        { directory = "/var/lib/nixos"; inInitrd = true; }
         "/var/lib/systemd"
         "/var/log/journal"
         { directory = dirOf config.sops.age.keyFile; inInitrd = true; }
       ];
 
       files = [
-        {
-          file = "/etc/machine-id";
-          inInitrd = true;
-          how = "symlink";
-          configureParent = true;
-          createLinkTarget = true;
-        }
+        "/etc/group"
+        "/etc/passwd"
+        "/etc/subgid"
+        "/etc/subuid"
+
+        # If /etc/machine-id is a mountpoint, systemd-machine-id-commit fails
+        # because it is not on a temporary file system - it must be a symlink.
+        { file = "/etc/machine-id"; inInitrd = true; how = "symlink"; }
       ];
     };
   };
 
-  # As of systemd v258, /etc/machine-id cannot be created at first boot if it
-  # points to a non-existent file:
-  # https://github.com/systemd/systemd/issues/39717
+  # Ensures that systemd commits the generated machine id to persistent storage
+  # on first boot, when /etc/machine-id is uninitialized.
   boot.initrd.systemd.tmpfiles.settings.preservation = lib.mkIf config.preservation.enable {
-    "/sysroot/persist/state/etc/machine-id".f = {
-      argument = "uninitialized";
-    };
-  };
-
-  systemd.services.systemd-machine-id-commit = lib.mkIf config.preservation.enable {
-    unitConfig.ConditionPathIsMountPoint = [
-      "" "/persist/state/etc/machine-id"
-    ];
-
-    serviceConfig.ExecStart = [
-      "" "systemd-machine-id-setup --commit --root /persist/state"
-    ];
+    "/sysroot/persist/state/etc/machine-id".f.argument = "uninitialized";
   };
 
   # Fontconfig is enabled by default even on headless systems.
