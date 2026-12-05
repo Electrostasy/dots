@@ -7,8 +7,8 @@
   };
 
   preservation.preserveAt."/persist/state".directories = [
-    "/var/lib/${config.services.prometheus.stateDir}"
-    config.services.grafana.dataDir
+    { directory = "/var/lib/${config.services.prometheus.stateDir}"; user = config.users.users.prometheus.name; }
+    { directory = config.services.grafana.dataDir; user = config.users.users.grafana.name; }
   ];
 
   services.prometheus = {

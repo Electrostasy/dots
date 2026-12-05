@@ -2,8 +2,8 @@
 
 {
   preservation.preserveAt."/persist/state".directories = [
-    config.services.prosody.dataDir
-    config.services.postgresql.dataDir
+    { directory = config.services.postgresql.dataDir; user = config.users.users.postgres.name; }
+    { directory = config.services.prosody.dataDir; user = config.services.prosody.user; }
   ];
 
   security.acme.certs."0x6776.lt" = {
@@ -16,6 +16,21 @@
     postRun = ''
       systemctl --no-block restart prosody
     '';
+  };
+
+  services.postgresql = {
+    enable = true;
+
+    ensureDatabases = [ "prosody" ];
+    ensureUsers = [
+      {
+        name = "prosody";
+        ensureDBOwnership = true;
+        ensureClauses = {
+          login = true;
+        };
+      }
+    ];
   };
 
   services.prosody = {
@@ -103,21 +118,6 @@
         '';
       };
     };
-  };
-
-  services.postgresql = {
-    enable = true;
-
-    ensureDatabases = [ "prosody" ];
-    ensureUsers = [
-      {
-        name = "prosody";
-        ensureDBOwnership = true;
-        ensureClauses = {
-          login = true;
-        };
-      }
-    ];
   };
 
   systemd.services.prosody = {

@@ -11,7 +11,9 @@
     tailscaleKey = { };
   };
 
-  preservation.preserveAt."/persist/state".directories = [ "/var/lib/headscale" ];
+  preservation.preserveAt."/persist/state".directories = [
+    { directory = "/var/lib/headscale"; user = config.services.headscale.user; }
+  ];
 
   security.acme.certs."0x6776.lt".extraDomainNames = [ "controlplane.0x6776.lt" ];
 

@@ -3,7 +3,9 @@
 {
   sops.secrets.murmurEnv = { };
 
-  preservation.preserveAt."/persist/state".directories = [ config.services.murmur.stateDir ];
+  preservation.preserveAt."/persist/state".directories = [
+    { directory = config.services.murmur.stateDir; user = config.services.murmur.user; }
+  ];
 
   security.acme.certs."0x6776.lt".postRun = ''
     systemctl --no-block restart murmur

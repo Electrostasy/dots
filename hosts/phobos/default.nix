@@ -61,9 +61,8 @@
     enable = true;
 
     preserveAt."/persist/state".directories = [
-      "/var/log/journal"
-      "/var/log/nginx"
-      "/var/lib/acme"
+      { directory = "/var/log/nginx"; user = config.services.nginx.user; }
+      { directory = "/var/lib/acme"; user = config.users.users.acme.name; }
     ];
   };
 
