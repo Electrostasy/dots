@@ -138,7 +138,6 @@
       gajim
       keepassxc
       libnotify
-      magic-wormhole-rs
       nautilus-python
       nautilus-vimv
       qrtool
@@ -176,7 +175,6 @@
 
     shellAliases = {
       a2c = "aria2c";
-      wh = "wormhole-rs";
     };
 
     gnome.excludePackages = with pkgs; [
@@ -260,6 +258,11 @@
       # fatal: detected dubious ownership in repository at '/etc/nixos'
       safe.directory = "/etc/nixos";
     };
+  };
+
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
   };
 
   programs.dconf.profiles = {
