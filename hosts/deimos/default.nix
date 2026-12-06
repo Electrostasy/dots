@@ -117,7 +117,6 @@
 
       serviceConfig = {
         Type = "oneshot";
-        RemainAfterExit = true;
         ExecStart = pkgs.writeShellScript "wifi-watchdog.sh" ''
           if [[ $(nmcli -g STATE general status) == 'connected' ]]; then
             exit 0
@@ -143,8 +142,8 @@
     timers.wifi-watchdog = {
       wantedBy = [ "timers.target" ];
       timerConfig = {
-        OnBootSec = "5m";
-        OnUnitActiveSec = "5m";
+        OnBootSec = "0";
+        OnUnitInactiveSec = "5m";
         Unit = "wifi-watchdog.service";
       };
     };
