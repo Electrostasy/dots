@@ -13,7 +13,22 @@
       "2.europe.pool.ntp.org"
     ];
 
-    firewall.enable = true;
+    firewall = {
+      enable = true;
+
+      # Allow DNS and DHCP for NetworkManager hotspots (APs) otherwise clients
+      # cannot connect. Host and clients are assigned an IP in the 10.42.x.0/24
+      # range unless otherwise specified, see ipv4.method=shared:
+      # https://www.networkmanager.dev/docs/api/latest/settings-ipv4.html
+      # TODO: Mullvad ignores these packets, so hotspots do not work correctly.
+      # As a workaround, hotspot packets can be excluded from Mullvad:
+      # nft add rule inet tailscale-mullvad-compat ip saddr 10.42.0.0/24 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+      extraInputRules = lib.mkIf config.networking.networkmanager.enable ''
+        iifname "wl*" ip saddr 10.42.0.0/24 ip daddr 10.42.0.1 meta l4proto { tcp, udp } th dport 53 accept comment "DNS"
+        iifname "wl*" udp sport 68 udp dport 67 accept comment "DHCP"
+      '';
+    };
+
     nftables.enable = true;
 
     # This defaults to true because of `networking.networkmanager`.
