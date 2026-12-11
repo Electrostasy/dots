@@ -54,17 +54,19 @@ in
 
   environment = {
     systemPackages = [
-      # Without bash present in PATH, nixos-install does not seem to work (or
-      # any scripts depending on BASH in PATH for that matter).
+      # Implicitly assumed to be in PATH by services, scripts and completions.
       pkgs.bashInteractive
       pkgs.coreutils-full
+      pkgs.findutils # `find`, `xargs`.
+      pkgs.gnugrep # `grep`, `fgrep`, `egrep`.
+      pkgs.gnused # `sed`.
       pkgs.util-linux
+
       pkgs.btop
-      pkgs.eza
     ];
 
     variables = {
-      TIME_STYLE = "+%Y-%m-%d %H:%M:%S"; # affects `ls`, `eza`.
+      TIME_STYLE = "+%Y-%m-%d %H:%M:%S"; # respected by `ls`, `eza`.
     };
   };
 
@@ -84,12 +86,12 @@ in
       end
 
       # https://github.com/NixOS/nix/issues/3862#issuecomment-707320241
-      function in_nix_shell
+      function __in_nix_shell
         test $SHLVL -gt 1; and string match -q -- '/nix/store/*' $PATH[1]
       end
 
       function fish_right_prompt --description 'Print the right-side prompt'
-        if in_nix_shell
+        if __in_nix_shell
           set_color 7AB1DB
           printf '\uF313 '
           set_color normal
@@ -131,7 +133,7 @@ in
 
         # If no arguments are provided, interrogate PATH for Nix store paths
         # under the condition that we are in a Nix shell.
-        if not in_nix_shell
+        if not __in_nix_shell
           return 1
         end
 

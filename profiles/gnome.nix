@@ -132,7 +132,6 @@
       aria2
       eyedropper
       f3d
-      fd
       file
       freerdp
       gajim
@@ -142,7 +141,6 @@
       nautilus-vimv
       qrtool
       resources
-      ripgrep
       tealdeer
       vimv-rs
       wl-clipboard

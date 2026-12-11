@@ -246,7 +246,6 @@
     dos2unix
     evtx # `evtx-dump`.
     exiftool
-    fd
     ffmpeg
     fio
     flare-floss # `floss`.
@@ -254,14 +253,12 @@
     gptfdisk # `gdisk`, `sgdisk`.
     imagemagick # `magick`.
     inetutils # `whois`, ...
-    jq
     libewf
     libreoffice
     mkvtoolnix-cli # `mkvextract`, `mkvinfo`, `mkvmerge`, `mkvpropedit`.
     pev # `peldd`, `pescan`, `readpe`, ...
     qpdf
     repgrep # `rgr`.
-    ripgrep
     ripgrep-all # `rga`.
     rsync
     sleuthkit # `mmls`, `fls`, `fsstat`, `icat`, ...

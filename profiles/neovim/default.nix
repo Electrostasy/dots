@@ -7,6 +7,12 @@
   ];
 
   environment.systemPackages = [
+    pkgs.eza
+    pkgs.fd
+    pkgs.jq
+    pkgs.ripgrep
+    pkgs.sd
+
     (pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
       plugins = with pkgs.vimPlugins; [
         blink-cmp
@@ -40,7 +46,6 @@
       wrapperArgs = "--suffix PATH : ${lib.makeBinPath [
         pkgs.emmylua-ls
         pkgs.nixd
-        pkgs.fd
       ]}";
 
       # If this is enabled, Neovim cannot load configuration from /etc/xdg/nvim
