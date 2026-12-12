@@ -1,5 +1,11 @@
 { pkgs, ... }:
 
+# TODO: Switch back to using iwd when its scan requests are not seemingly
+# rejected by the rtw89 and/or rtw89_8852cu drivers (scans initiated with iw
+# work fine, so the problem must lie with iwd, because the LT regdom permits
+# active scans). Settings for iwd can handle the regdom/country and driver
+# quirks (power saving).
+
 {
   nixpkgs.config.allowUnfreePackages = [
     "steam"
@@ -10,6 +16,7 @@
     kernelModules = [ "ntsync" ];
 
     extraModprobeConfig = ''
+      # Set the regulatory domain to Lithuania to enable permitted 6 GHz scans.
       options cfg80211 ieee80211_regdom=LT
     '';
   };
@@ -28,12 +35,11 @@
   };
 
   networking.networkmanager.wifi = {
-    # Steam Frame cannot connect to the Wireless Adapter when using the iwd
-    # backend for some reason.
+    # Scans for the Steam Frame's hidden 6 GHz AP fail with iwd.
     backend = "wpa_supplicant";
 
-    # Wi-Fi power saving messes with the Steam Frame's connection via the
-    # Wireless Adapter.
+    # Connections cannot be initiated while power saving is enabled on the
+    # Steam Frame Wireless Adapter.
     powersave = false;
   };
 
