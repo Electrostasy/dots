@@ -57,7 +57,7 @@
     # wrapper does not allow us to configure it.
     (lib.hiPrio (pkgs.runCommand "hide-neovim-wrapper-desktop" { } ''
       mkdir -p "$out/share/applications"
-      cp ${pkgs.neovim-unwrapped}/share/applications/nvim.desktop "$out/share/applications/nvim.desktop"
+      cp ${pkgs.neovim-unwrapped}/share/applications/org.neovim.nvim.desktop "$out/share/applications/org.neovim.nvim.desktop"
     ''))
   ];
 
@@ -68,5 +68,5 @@
     MANPAGER = "nvim +Man!";
   };
 
-  xdg.mime.defaultApplications."text/plain" = "nvim.desktop";
+  xdg.mime.defaultApplications."text/plain" = "org.neovim.nvim.desktop";
 }
