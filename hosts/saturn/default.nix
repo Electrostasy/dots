@@ -13,7 +13,7 @@
     ../../profiles/shell.nix
     ../../profiles/ssh.nix
     ../../profiles/tailscale.nix
-    ../../profiles/users/electro
+    ../../profiles/users/electro.nix
     ./samba.nix
     ./ups.nix
     ./vfio.nix

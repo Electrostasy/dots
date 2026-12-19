@@ -7,7 +7,7 @@
     ../../profiles/fonts.nix
     ../../profiles/gnome.nix
     ../../profiles/mpv.nix
-    ../../profiles/mullvad
+    ../../profiles/mullvad.nix
     ../../profiles/neovim
     ../../profiles/networking.nix
     ../../profiles/nfs-share.nix
@@ -15,7 +15,7 @@
     ../../profiles/ssh.nix
     ../../profiles/tailscale.nix
     ../../profiles/telemetry.nix
-    ../../profiles/users/electro
+    ../../profiles/users/electro.nix
     ./audio.nix
     ./gaming.nix
   ];

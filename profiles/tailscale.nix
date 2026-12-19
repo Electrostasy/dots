@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 {
-  sops.secrets.tailscaleKey.sopsFile = ../hosts/phobos/secrets.yaml;
+  sops.secrets.tailscaleKey.sopsFile = ../secrets/profiles/tailscale.yaml;
 
   preservation.preserveAt."/persist/state".directories = [ "/var/lib/tailscale" ];
 

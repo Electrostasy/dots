@@ -8,14 +8,12 @@
   };
 
   sops = {
-    defaultSopsFile = ../hosts/${config.networking.hostName}/secrets.yaml;
+    defaultSopsFile = ../secrets/hosts/${config.networking.hostName}.yaml;
+    age.keyFile = "/var/lib/sops-nix/keys.txt";
 
-    age = {
-      keyFile = "/var/lib/sops-nix/keys.txt";
-      sshKeyPaths = [ ];
-    };
-
-    gnupg.sshKeyPaths = [ ];
+    # Do not scan for ssh/gpg keys.
+    age.sshKeyPaths = [];
+    gnupg.sshKeyPaths = [];
   };
 
   nix = {
@@ -140,7 +138,14 @@
         "/etc/nixos"
         "/var/lib/systemd"
         "/var/log/journal"
-        { directory = dirOf config.sops.age.keyFile; inInitrd = true; }
+
+        {
+          directory = dirOf config.sops.age.keyFile;
+          mode = "1700";
+          user = "root";
+          group = "root";
+          inInitrd = true;
+        }
       ];
 
       files = [
@@ -160,6 +165,22 @@
   # on first boot, when /etc/machine-id is uninitialized.
   boot.initrd.systemd.tmpfiles.settings.preservation = lib.mkIf config.preservation.enable {
     "/sysroot/persist/state/etc/machine-id".f.argument = "uninitialized";
+  };
+
+  systemd.tmpfiles.settings.sops = {
+    # Ensure the age key file directory exists and has restrictive permissions.
+    ${dirOf config.sops.age.keyFile}.d = {
+      mode = "1700";
+      user = "root";
+      group = "root";
+    };
+
+    # Ensure the age key file has restrictive permissions.
+    ${config.sops.age.keyFile}.z = {
+      mode = "0600";
+      user = "root";
+      group = "root";
+    };
   };
 
   # Fontconfig is enabled by default even on headless systems.

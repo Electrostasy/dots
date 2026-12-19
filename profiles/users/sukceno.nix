@@ -2,7 +2,6 @@
 
 {
   sops.secrets.sukcenoPassword = {
-    sopsFile = ./secrets.yaml;
     neededForUsers = true;
   };
 

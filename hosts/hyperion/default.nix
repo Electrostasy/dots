@@ -17,7 +17,7 @@ in
     ../../profiles/ssh.nix
     ../../profiles/tailscale.nix
     ../../profiles/telemetry.nix
-    ../../profiles/users/electro
+    ../../profiles/users/electro.nix
     ../../profiles/zramswap.nix
   ];
 

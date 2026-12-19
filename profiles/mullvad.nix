@@ -2,7 +2,7 @@
 
 {
   sops.secrets.mullvadAccount = {
-    sopsFile = ./secrets.yaml;
+    sopsFile = ../secrets/profiles/mullvad.yaml;
     path = "/etc/mullvad-vpn/account-history.json";
   };
 

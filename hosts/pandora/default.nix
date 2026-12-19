@@ -10,8 +10,8 @@
     ../../profiles/ssh.nix
     ../../profiles/tailscale.nix
     ../../profiles/telemetry.nix
-    ../../profiles/users/electro
-    ../../profiles/users/sukceno
+    ../../profiles/users/electro.nix
+    ../../profiles/users/sukceno.nix
     ../../profiles/zramswap.nix
     ./nfs.nix
     ./samba.nix

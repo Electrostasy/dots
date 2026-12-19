@@ -2,14 +2,10 @@
 
 {
   sops.secrets = {
-    # The user has the same hashed password across all hosts.
     electroPassword = {
-      sopsFile = ./secrets.yaml;
       neededForUsers = true;
     };
 
-    # The user's ssh private key has to be unique to every host, configured in
-    # the per-host sops.defaultSopsFile option.
     electroIdentity = {
       mode = "0400";
       owner = config.users.users.electro.name;
@@ -35,9 +31,9 @@
     extraGroups = [ "wheel" ] ++ lib.optional config.networking.networkmanager.enable "networkmanager";
 
     openssh.authorizedKeys.keyFiles = [
-      ../../../hosts/mercury/id_ed25519_electro.pub
-      ../../../hosts/terra/id_ed25519_electro.pub
-      ../../../hosts/venus/id_ed25519_electro.pub
+      ../../hosts/mercury/id_mldsa44_ed25519_electro.pub
+      ../../hosts/terra/id_mldsa44_ed25519_electro.pub
+      ../../hosts/venus/id_mldsa44_ed25519_electro.pub
     ];
   };
 
