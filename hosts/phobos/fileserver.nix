@@ -5,7 +5,11 @@
   fileSystems."/srv/http/static" = {
     device = "/mnt/box/uploads";
     fsType = "none";
-    options = [ "bind" ];
+    options = [
+      "bind"
+      "noauto"
+      "x-systemd.automount"
+    ];
   };
 
   security.acme.certs."0x6776.lt".extraDomainNames = [ "files.0x6776.lt" ];
