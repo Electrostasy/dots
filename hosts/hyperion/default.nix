@@ -36,11 +36,6 @@ in
         name = "red-led-on-panic-overlay";
         dtsFile = ./red-led-on-panic.dtso;
       }
-
-      # TODO: Fan control is a bit flaky, sometimes pwm-fan doesn't probe, and
-      # when it does probe, it's 100% duty cycle until emul_temp is touched
-      # once, then it seems to work fine. Until then, can't control pwm
-      # manually in sysfs.
       {
         name = "fan-control-overlay";
         dtsFile = ./fan-control.dtso;
@@ -53,38 +48,38 @@ in
 
     kernelPackages = pkgs.linuxPackagesFor pkgs'.linuxKernel.kernels.linux_7_3;
     kernelPatches = map (p: { name = if p ? name then p.name else baseNameOf p; patch = p; }) [
-      # [v5,0/6] Add Rockchip RK3576 PWM Support Through MFPWM
-      # https://patchwork.kernel.org/cover/14114798
+      # [PATCH v11 0/6] Add support for Rockchip PWMv4
+      # https://lore.kernel.org/linux-rockchip/20261223035832.3903082-1-damon.ding@rock-chips.com/
       (pkgs.fetchurl {
-        name = "0001-v5-1-6-dt-bindings-pwm-Add-a-new-binding-for-rockchip-rk3576-pwm.diff";
-        url = "https://patchwork.kernel.org/patch/14530931/raw";
-        hash = "sha256-Hss3b68f92RTBosqqCfEcxqmIhn4TwnRByZP5M4iSIM=";
+        name = "0001-v11-1-6-dt-bindings-pwm-Add-Rockchip-RK3576-PWMv4-controller.diff";
+        url = "https://lore.kernel.org/linux-rockchip/20261223035832.3903082-2-damon.ding@rock-chips.com/raw";
+        hash = "sha256-gxzqsEUCD7gW81izlr7IcUNdAW527nMMAYYGs0vPBdA=";
       })
       (pkgs.fetchurl {
-        name = "0002-v5-2-6-mfd-Add-Rockchip-mfpwm-driver.diff";
-        url = "https://patchwork.kernel.org/patch/14530932/raw";
-        hash = "sha256-sHVMlYPCUvgnuwehv0pV591P+0k65VzWvMPbdwhkcXc=";
+        name = "0002-v11-2-6-mfd-rockchip-pwm-v4-Add-Rockchip-PWMv4-core-driver.diff";
+        url = "https://lore.kernel.org/linux-rockchip/20261223035832.3903082-3-damon.ding@rock-chips.com/raw";
+        hash = "sha256-AFlyUBVP+LKeAX1XLm3FhI2afTTfIb4G7eR2626iKmk=";
       })
       (pkgs.fetchurl {
-        name = "0003-v5-3-6-pwm-Add-rockchip-PWMv4-driver.diff";
-        url = "https://patchwork.kernel.org/patch/14530933/raw";
-        hash = "sha256-KOqyGZd0AzgFcN6IRZ+56Yym/CDNYFgv8lrvQqGqcMQ=";
+        name = "0003-v11-3-6-pwm-rockchip-Add-support-for-PWMv4.diff";
+        url = "https://lore.kernel.org/linux-rockchip/20261223035832.3903082-4-damon.ding@rock-chips.com/raw";
+        hash = "sha256-OquAeJiRN1qNLGSiGqFJ+qf86r/zpQSRmJ+rewFQVZg=";
       })
       (pkgs.fetchurl {
-        name = "0004-v5-4-6-counter-Add-rockchip-pwm-capture-driver.diff";
-        url = "https://patchwork.kernel.org/patch/14530934/raw";
-        hash = "sha256-D12SyRHZNecOk9Zal43VZaazhbTV1obcL5Yo0dBzCps=";
+        name = "0004-v11-4-6-counter-chrdev-Fix-device-reference-leak-in-counter_chrdev_release.diff";
+        url = "https://lore.kernel.org/linux-rockchip/20261223035832.3903082-5-damon.ding@rock-chips.com/raw";
+        hash = "sha256-a6VyeAXsA+7FV898MpLSC03z47vvRvIjlYB+KxtgMnw=";
       })
       (pkgs.fetchurl {
-        name = "0005-v5-5-6-arm64-dts-rockchip-Add-PWM-nodes-to-RK3576-SoC-dtsi.diff";
-        url = "https://patchwork.kernel.org/patch/14530935/raw";
-        hash = "sha256-4LIdz314LB7PHZgBXFdgZO+IahLKH7dpex5ky1Smc14=";
+        name = "0005-v11-5-6-counter-Add-rockchip-pwm-capture-driver.diff";
+        url = "https://lore.kernel.org/linux-rockchip/20261223035832.3903082-6-damon.ding@rock-chips.com/raw";
+        hash = "sha256-LHd7TQbS1QUWD4sIhuD6dFWqVDvLAUMPFT6Yh6XOZVk=";
       })
-      # Linux commit 4aca5e6 replaces dev->of_node_reused with calls to
-      # dev_{,set_,assign_}of_node_reused() and removes the of_node_reused
-      # member variable from struct device. Once this patch series is updated,
-      # this patch will likely not be necessary.
-      ./0006-driver-core-Replace-dev-of_node_reused-with-dev_of_node_reused.diff
+      (pkgs.fetchurl {
+        name = "0006-v11-6-6-arm64-dts-rockchip-add-PWM-nodes-to-RK3576-SoC-dtsi.diff";
+        url = "https://lore.kernel.org/linux-rockchip/20261223035832.3903082-7-damon.ding@rock-chips.com/raw";
+        hash = "sha256-t0ZZJXgeosWHJOQpLi2AT5e/hQ79kFah+GpUoaBwmAE=";
+      })
     ];
 
     initrd.supportedFilesystems.ext4 = true;
