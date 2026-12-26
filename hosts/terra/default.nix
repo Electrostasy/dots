@@ -63,7 +63,15 @@
     kicad
     libreoffice
     picard
-    prusa-slicer
+    (prusa-slicer.overrideAttrs (prevAttrs: {
+      patches = prevAttrs.patches or [] ++ [
+        (pkgs.fetchpatch {
+          name = "0001-fix-clang-warnings.patch";
+          url = "https://github.com/NixOS/nixpkgs/raw/6c25eb67978ac4bd8ab065da78d5a58ce6bae0bb/pkgs/by-name/pr/prusa-slicer/fix-clang-warnings.patch";
+          hash = "sha256-VUFsA62U/AjKBAIBfnBmo6BP/r8pmilsWBr/JYmQDjQ=";
+        })
+      ];
+    }))
   ];
 
   hardware = {
