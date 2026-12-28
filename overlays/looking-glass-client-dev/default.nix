@@ -22,7 +22,7 @@ final: prev: {
 
     patches = [
       # Upstream nixpkgs patch is incompatible, it must be overridden.
-      ./nanosvg-unvendor.diff
+      ./nanosvg-unvendor.patch
     ];
   });
 }

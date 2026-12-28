@@ -1,7 +1,5 @@
-diff --git client/CMakeLists.txt client/CMakeLists.txt
-index 30bd6b85..442a6655 100644
---- client/CMakeLists.txt
-+++ client/CMakeLists.txt
+--- a/client/CMakeLists.txt
++++ b/client/CMakeLists.txt
 @@ -26,6 +26,7 @@ include(OptimizeForNative) # option(OPTIMIZE_FOR_NATIVE)
  include(UninstallTarget)
  
