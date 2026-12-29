@@ -157,7 +157,7 @@
         ExecStartPre = pkgs.writers.writeFish "populate-ovmf.fish" /* fish */ ''
           set -l firmware $STATE_DIRECTORY/OVMF_CODE.fd
           if not test -e $firmware; or not test -r $firmware
-            ln -s ${pkgs.OVMFFull.firmware} $firmware
+            ln -sf ${pkgs.OVMFFull.firmware} $firmware
           end
 
           set -l variables $STATE_DIRECTORY/OVMF_VARS.fd
