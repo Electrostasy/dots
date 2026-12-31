@@ -11,7 +11,6 @@
   services.openssh = {
     enable = true;
 
-    ports = [ 3101 ];
     startWhenNeeded = true;
     authorizedKeysInHomedir = false;
 

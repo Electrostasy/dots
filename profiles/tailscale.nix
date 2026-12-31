@@ -31,11 +31,6 @@
   networking.networkmanager.unmanaged = [ config.services.tailscale.interfaceName ];
   systemd.network.wait-online.ignoredInterfaces = [ config.services.tailscale.interfaceName ];
 
-  programs.ssh.extraConfig = ''
-    Match exec "timeout 0.05s tailscale ip %h &> /dev/null"
-      Port 3101
-  '';
-
   # Address a race condition when Tailscale tries to connect to the
   # controlplane while Mullvad is initializing, leaving Tailscale unconnected.
   systemd.services.tailscaled.before = lib.mkIf config.services.mullvad-vpn.enable [ "mullvad-daemon.service" ];
